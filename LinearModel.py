@@ -23,9 +23,10 @@ def stockData():
         print("Your date is invalid. Please use the format yyyy-mm-dd.")
         return
 
-    baseUrl = f'https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED&datatype=json&symbol={abb}&apikey={api}'
+    baseUrl = 'https://www.alphavantage.co/query'
+    params = {"function": "TIME_SERIES_MONTHLY_ADJUSTED", "datatype": "json", "symbol": abb, "apikey": api}
     try:
-        response = requests.get(baseUrl, timeout=10)
+        response = requests.get(baseUrl, params=params, timeout=10)
         data = response.json()
         if 'Error' in data:
             raise ValueError
