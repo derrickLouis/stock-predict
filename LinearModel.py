@@ -28,8 +28,9 @@ def stockData():
     try:
         response = requests.get(baseUrl, params=params, timeout=10)
         data = response.json()
-        if 'Error' in data:
-            raise ValueError
+        if 'Monthly Adjusted Time Series' not in data:
+            message = data.get('Error Message') or data.get('Note') or data.get('Information') or 'Unexpected response from Alpha Vantage.'
+            raise ValueError(message)
         historical_data = {prediction_date: info for prediction_date, info in data["Monthly Adjusted Time Series"].items() if prediction_date <= date}
 
         predicted_close_price = None
