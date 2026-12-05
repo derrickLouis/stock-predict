@@ -4,7 +4,7 @@ import requests
 
 def intro():
     st.title("Welcome to the Stock Prediction Model!")
-    st.warning("Ai Stock Prediction models are never 100% true as they can't predict events that may happen in the future.")
+    st.warning("AI Stock Prediction models are never 100% true as they can't predict events that may happen in the future.")
 intro()
 
 def main():
@@ -24,6 +24,11 @@ def main():
         params = {"function": "SYMBOL_SEARCH", "keywords": searchInput, "apikey": apiKey}
         r = requests.get(baseurl, params=params, timeout=10)
         data = r.json()
+
+        if "bestMatches" not in data:
+            message = data.get("Error Message") or data.get("Note") or data.get("Information") or "Unexpected response from Alpha Vantage."
+            st.warning(message, icon="⚠️")
+            return
 
         try:
             for infoDict in data["bestMatches"]:
