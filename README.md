@@ -27,7 +27,7 @@ The stock prediction model employs machine learning algorithms to analyze histor
 4. Run the Streamlit app using `streamlit run StockInterface.py`, then enter your stock symbol and API key in the interface fields.
 5. Alternatively, call `runModel(abb, api)` from `TimeSeries.py` directly, passing your stock abbreviation and API key as arguments.
 6. Interact with the Streamlit interface to train the model and obtain predictions.
-7. *Optional - UnComment `plt.show` on `line 135` to physically show prediction model, Validation Loss, RME Loss, and Training Loss
+7. *Optional - UnComment `plt.show` on `line 134` to physically show prediction model, Validation Loss, RME Loss, and Training Loss
 
 ## Contributing
 
