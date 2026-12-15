@@ -78,6 +78,9 @@ def stockData():
                 print(f"Root Mean Squared Error: {rmse}") #Tests actual results
             except Exception:
                 print(f"On {date} the predicted closing price of {abb.upper()} will be {predicted_close_price}.")
+    except ValueError as e:
+        print(f"Error: {e}")
+        return
     except Exception:
         print("Sorry you have an invalid input.")
         return
