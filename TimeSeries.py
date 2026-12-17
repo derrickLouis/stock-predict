@@ -57,9 +57,9 @@ def runModel(abb, api):
         X = []
         y = []
         for i in range(len(df_as_np)-window_size):
-            row = [[a] for a in df_as_np[i:i+5]] #3d array: [[[1], [2], [3]], [[4], [5], [6]]]
+            row = [[a] for a in df_as_np[i:i+window_size]] #3d array: [[[1], [2], [3]], [[4], [5], [6]]]
             X.append(row)
-            label = df_as_np[i+5] #closing price is 5 in front of i
+            label = df_as_np[i+window_size] #closing price is window_size in front of i
             y.append(label)
         return np.array(X), np.array(y)
 
