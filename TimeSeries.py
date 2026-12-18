@@ -129,7 +129,9 @@ def runModel(abb, api):
 
     #Prediction Plot
     plt.plot(close.index[windSize:len(train_prediction) + windSize], train_prediction, label='Train Predictions', color='green')
-    plt.scatter(close.index[899], train_prediction[899])
+    #Marks the end of the training split; guards against stocks with fewer than 900 weekly data points
+    split_idx = min(899, len(train_prediction) - 1)
+    plt.scatter(close.index[split_idx], train_prediction[split_idx])
     plt.legend(["Actual Values","Prediction"])
     #plt.show() UNCOMMENT TO SHOW PLOTS
 
